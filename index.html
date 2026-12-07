@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informe Final de Labores 2026 · Comisión de Carrera Profesional (CCP) · UNED</title>
+  <meta name="description" content="Tablero interactivo de rendición de cuentas 2026 de la Comisión de Carrera Profesional (CCP) de la Universidad Estatal a Distancia (UNED), Costa Rica.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Barra superior exclusiva para móvil/tablet -->
+  <div class="mobile-topbar">
+    <div class="mobile-brand">
+      <img src="./assets/brand/logo-uned-horiz-azul.png" alt="UNED">
+    </div>
+    <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span>Menú</span>
+    </button>
+  </div>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ====================================================================
+         Barra Lateral Izquierda Fija (Navegación sin scroll infinito + Autoría)
+         ==================================================================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Menú principal del informe">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <img class="sidebar-logo" src="./assets/brand/logo-uned-horiz-blanco.png" alt="Universidad Estatal a Distancia (UNED)">
+          <span class="sidebar-unit-kicker">Informe Final de Labores 2026</span>
+          <span class="sidebar-unit-name">Comisión de Carrera Profesional</span>
+        </div>
+
+        <nav aria-label="Secciones del tablero">
+          <div class="sidebar-nav-label">Navegación</div>
+          <div class="sidebar-nav" role="tablist" aria-orientation="vertical">
+            <button type="button" class="nav-btn active" role="tab" aria-selected="true" aria-controls="panel-resumen" data-target="resumen">
+              <span class="nav-btn-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                <span>Resumen ejecutivo</span>
+              </span>
+              <span class="nav-badge">6 KPIs</span>
+            </button>
+
+            <button type="button" class="nav-btn" role="tab" aria-selected="false" aria-controls="panel-indicadores" data-target="indicadores">
+              <span class="nav-btn-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span>Recepción y producción</span>
+              </span>
+              <span class="nav-badge">1&nbsp;016</span>
+            </button>
+
+            <button type="button" class="nav-btn" role="tab" aria-selected="false" aria-controls="panel-ascensos" data-target="ascensos">
+              <span class="nav-btn-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                <span>Ascensos y trámites</span>
+              </span>
+              <span class="nav-badge">277</span>
+            </button>
+
+            <button type="button" class="nav-btn" role="tab" aria-selected="false" aria-controls="panel-acuerdos" data-target="acuerdos">
+              <span class="nav-btn-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span>Acuerdos estratégicos</span>
+              </span>
+              <span class="nav-badge">28</span>
+            </button>
+
+            <button type="button" class="nav-btn" role="tab" aria-selected="false" aria-controls="panel-divulgacion" data-target="divulgacion">
+              <span class="nav-btn-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>Divulgación y comunidad</span>
+              </span>
+              <span class="nav-badge">15</span>
+            </button>
+
+            <button type="button" class="nav-btn" role="tab" aria-selected="false" aria-controls="panel-comision" data-target="comision">
+              <span class="nav-btn-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Comisión y retos</span>
+              </span>
+              <span class="nav-badge">CCP</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button type="button" class="btn-print-side" id="btn-print">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Imprimir / Guardar PDF</span>
+        </button>
+
+        <div class="creator-card" aria-label="Autoría de la herramienta">
+          <span class="creator-kicker">Creador de la herramienta</span>
+          <span class="creator-name">Anthony García Marín</span>
+          <span class="creator-role">Integrante Titular CU (CCP) · Analítica de datos e investigación</span>
+          <a class="creator-linkedin" href="https://www.linkedin.com/in/tonygarciamarin/" target="_blank" rel="noopener noreferrer" aria-label="Perfil profesional de Anthony García Marín en LinkedIn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+
+        <div class="sidebar-soy">
+          <span>MIVI UNED 2021 · INEC</span>
+          <img src="./assets/brand/soy-uned-4.png" alt="Soy UNED">
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         Espacio Principal de Trabajo (Un panel activo a la vez)
+         ==================================================================== -->
+    <main class="workspace" id="contenido-principal">
+      <div class="workspace-topbar">
+        <div class="topbar-crumb">
+          <span>CCP-UNED · Informe 2026</span>
+          <span aria-hidden="true">/</span>
+          <strong id="topbar-view-name">Resumen ejecutivo</strong>
+        </div>
+        <span class="topbar-period">Período: 3 feb – 17 nov 2026</span>
+      </div>
+
+      <div class="view-container">
+        <!-- ================================================================
+             VISTA 1: RESUMEN EJECUTIVO
+             ================================================================ -->
+        <section class="tab-panel active" id="panel-resumen" role="tabpanel" aria-labelledby="titulo-principal">
+          <div class="hero-card">
+            <img class="hero-wave" src="./assets/brand/onda-blanca.png" alt="" aria-hidden="true">
+            <div class="hero-grid">
+              <div>
+                <div class="hero-eyebrow">
+                  <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+                  <span>Comisión de Carrera Profesional · UNED Costa Rica</span>
+                </div>
+                <h1 class="hero-title" id="titulo-principal">
+                  <span class="hero-title-strong">Informe Final</span>
+                  <span class="hero-title-accent">de Labores 2026</span>
+                </h1>
+                <p class="hero-lead">
+                  Rendición de cuentas a las autoridades y a la comunidad universitaria sobre la valoración de producción intelectual, ascensos en Carrera Profesional, actualización normativa y divulgación ejecutadas conforme al Reglamento de Carrera Universitaria y al Deber de Integridad.
+                </p>
+                <div class="hero-meta-row">
+                  <span class="hero-pill hero-pill-yellow">3 de febrero – 17 de noviembre de 2026</span>
+                  <span class="hero-pill">Art. 3 Reglamento de Comisiones · Art. 4 RCU</span>
+                </div>
+              </div>
+
+              <aside class="hero-summary-card" aria-label="Balance operativo 2026">
+                <div class="hero-summary-header">
+                  <h2 class="hero-summary-title">Balance operativo 2026</h2>
+                  <img class="hero-summary-logo" src="./assets/brand/logo-uned-siglas-blanco.png" alt="UNED">
+                </div>
+                <div class="hero-mini-stats">
+                  <div>
+                    <span class="hero-mini-value tabular">~1 mes</span>
+                    <span class="hero-mini-label">Tiempo de valoración por pares tras reforma CU-2025-377-B</span>
+                  </div>
+                  <div>
+                    <span class="hero-mini-value tabular">0</span>
+                    <span class="hero-mini-label">Evaluaciones hechas por miembros CCP (imparcialidad total)</span>
+                  </div>
+                  <div>
+                    <span class="hero-mini-value tabular">14</span>
+                    <span class="hero-mini-label">Correos masivos con cápsulas informativas a la comunidad</span>
+                  </div>
+                  <div>
+                    <span class="hero-mini-value tabular">3</span>
+                    <span class="hero-mini-label">Profesionales alcanzaron la condición de Catedráticas</span>
+                  </div>
+                </div>
+                <p class="hero-summary-note">
+                  Sesiones semanales continuas por encima del mínimo reglamentario de dos sesiones ordinarias mensuales (art. 5 RCU).
+                </p>
+              </aside>
+            </div>
+            <div class="hero-accent-bar" aria-hidden="true"></div>
+          </div>
+
+          <div class="kpi-grid" aria-label="Indicadores principales de gestión 2026">
+            <article class="kpi-card">
+              <span class="kpi-label">Sesiones realizadas</span>
+              <strong class="kpi-value tabular">39</strong>
+              <span class="kpi-sub">38 ordinarias y 1 extraordinaria (30-07-2026)</span>
+            </article>
+            <article class="kpi-card kpi-card--yellow">
+              <span class="kpi-label">Solicitudes recibidas</span>
+              <strong class="kpi-value tabular">1&nbsp;016</strong>
+              <span class="kpi-sub">575 en I Período y 441 en II Período ordinario</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Obras calificadas</span>
+              <strong class="kpi-value tabular">352</strong>
+              <span class="kpi-sub">69,0&nbsp;% correspondió a artículos científicos</span>
+            </article>
+            <article class="kpi-card kpi-card--orange">
+              <span class="kpi-label">Ascensos CCP (P3–P5)</span>
+              <strong class="kpi-value tabular">277</strong>
+              <span class="kpi-sub">109 P3, 156 P4 y 12 P5 · Más 2 cambios de régimen y 3 Catedráticas</span>
+            </article>
+            <article class="kpi-card kpi-card--navy">
+              <span class="kpi-label">Trámites y estudios</span>
+              <strong class="kpi-value tabular">542</strong>
+              <span class="kpi-sub">326 fichas, 200 expedientes, 14 unidades de paso y 2 PROCI</span>
+            </article>
+            <article class="kpi-card kpi-card--yellow">
+              <span class="kpi-label">Acuerdos y cápsulas</span>
+              <strong class="kpi-value tabular">28 / 11</strong>
+              <span class="kpi-sub">28 acuerdos destacados en SharePoint y 11 infografías aprobadas</span>
+            </article>
+          </div>
+
+          <div class="callout-band" style="margin-top: 0;">
+            <article class="callout-tile">
+              <h3>Reforma CU-2025-377-B (Arts. 18 y 19 RCU)</h3>
+              <p>
+                La aplicación de puntaje de oficio en revistas indexadas de alta complejidad (Scopus, Web of Science, JCR) permitió recuperar un plazo aproximado de <strong>1 mes</strong> en las valoraciones por pares.
+              </p>
+            </article>
+            <article class="callout-tile">
+              <h3>Cobertura universitaria integral</h3>
+              <p>Solicitudes atendidas de todas las Vicerrectorías, Escuelas y unidades técnicas:</p>
+              <div class="dep-tags">
+                <span class="dep-tag">PEM</span>
+                <span class="dep-tag">PROMADE</span>
+                <span class="dep-tag">Idiomas</span>
+                <span class="dep-tag">DTIC</span>
+                <span class="dep-tag">Extensión</span>
+                <span class="dep-tag">CECED</span>
+                <span class="dep-tag">PACE</span>
+                <span class="dep-tag">PAL</span>
+                <span class="dep-tag">Género</span>
+              </div>
+            </article>
+            <article class="callout-tile">
+              <h3>Transparencia y apertura de actas</h3>
+              <p>
+                Ningún integrante de la CCP evaluó documentos en 2026 gracias a la suficiencia de pares externos. Mediante el acuerdo <strong>CCP.456.2026</strong>, la Comisión gestiona la apertura de actas con Auditoría.
+              </p>
+            </article>
+          </div>
+
+          <div class="panel-footer-nav">
+            <span style="font-size: 0.82rem; color: var(--ink-muted);">Use el menú izquierdo para navegar por cada eje del informe.</span>
+            <button type="button" class="btn-step btn-step--primary" data-goto="indicadores">Ver recepción y producción →</button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VISTA 2: RECEPCIÓN Y PRODUCCIÓN INTELECTUAL (NORMA INEC)
+             ================================================================ -->
+        <section class="tab-panel" id="panel-indicadores" role="tabpanel" aria-labelledby="h-indicadores" hidden>
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Análisis estadístico · Norma INEC</span>
+              <h2 class="section-title" id="h-indicadores">Recepción de solicitudes y producción intelectual evaluada</h2>
+              <p class="section-desc">
+                Los dos períodos ordinarios ordenaron la recepción de obras y publicaciones, mientras las solicitudes de idiomas (CCP.459.2026), estudios de expedientes, ascensos y premios se atendieron durante todo el año.
+              </p>
+            </div>
+            <div class="view-switcher" data-scope="panel-indicadores" role="group" aria-label="Modo de visualización de indicadores">
+              <button type="button" class="switch-btn active" data-view="charts" aria-pressed="true">Gráficos</button>
+              <button type="button" class="switch-btn" data-view="tables" aria-pressed="false">Cuadros INEC</button>
+              <button type="button" class="switch-btn" data-view="both" aria-pressed="false">Ambos</button>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <article class="stat-card">
+              <div class="inec-header">
+                <p class="inec-num">Gráfico 1 / Cuadro 1</p>
+                <h3 class="inec-title">UNED, Costa Rica: Solicitudes de valoración y personas funcionarias solicitantes por indicador según período de recepción, 2026</h3>
+                <p class="inec-prelim">(Cifras absolutas y promedio de solicitudes por persona)</p>
+              </div>
+              <div data-panel="chart">
+                <div class="chart-legend" aria-hidden="true">
+                  <span class="legend-item"><span class="legend-swatch" style="background:#0D3996;"></span>Solicitudes de valoración</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:#FBB92A;"></span>Personas funcionarias solicitantes</span>
+                </div>
+                <div class="chart-stage" id="chart-periodos"></div>
+              </div>
+              <div class="inec-table-wrap" data-panel="table">
+                <table class="inec-table">
+                  <thead>
+                    <tr>
+                      <th>Período de recepción</th>
+                      <th>Solicitudes</th>
+                      <th>Funcionarios 1/</th>
+                      <th>Promedio</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-total">
+                      <td>Total de solicitudes</td>
+                      <td>1&nbsp;016</td>
+                      <td>NA</td>
+                      <td>NA</td>
+                    </tr>
+                    <tr>
+                      <td>I Período (2–27 febrero)</td>
+                      <td>575</td>
+                      <td>184</td>
+                      <td>3,13</td>
+                    </tr>
+                    <tr>
+                      <td>II Período (29 oct–13 nov)</td>
+                      <td>441</td>
+                      <td>182</td>
+                      <td>2,42</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <footer class="inec-foot">
+                <p><em>Nota:</em> Adicionalmente, durante todo el año se atendieron solicitudes de idiomas, estudios de expedientes, ascensos y premios.</p>
+                <p>1/ No se totaliza la columna de funcionarios (NA) porque una misma persona pudo presentar solicitudes en ambos períodos.</p>
+                <p><em>Fuente:</em> Elaboración propia con datos de la Comisión de Carrera Profesional (CCP-UNED). (2026). Informe Final de Labores 2026. San José: UNED.</p>
+              </footer>
+            </article>
+
+            <article class="stat-card">
+              <div class="inec-header">
+                <p class="inec-num">Gráfico 2 / Cuadro 2</p>
+                <h3 class="inec-title">UNED, Costa Rica: Obras evaluadas y calificadas por la CCP por distribución absoluta y relativa según tipo de obra, 2026</h3>
+                <p class="inec-prelim">(Cifras absolutas y porcentajes)</p>
+              </div>
+              <div data-panel="chart">
+                <div class="chart-stage" id="chart-obras"></div>
+              </div>
+              <div class="inec-table-wrap" data-panel="table">
+                <table class="inec-table">
+                  <thead>
+                    <tr>
+                      <th>Tipo de obra</th>
+                      <th>Absoluto</th>
+                      <th>Porcentaje</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-total">
+                      <td>Total</td>
+                      <td>352</td>
+                      <td>100,0</td>
+                    </tr>
+                    <tr>
+                      <td>Artículos científicos</td>
+                      <td>243</td>
+                      <td>69,0</td>
+                    </tr>
+                    <tr>
+                      <td>Capítulos de libro</td>
+                      <td>28</td>
+                      <td>8,0</td>
+                    </tr>
+                    <tr>
+                      <td>Ponencias académicas</td>
+                      <td>28</td>
+                      <td>8,0</td>
+                    </tr>
+                    <tr>
+                      <td>Libros (mayoría unidades didácticas) 1/</td>
+                      <td>28</td>
+                      <td>8,0</td>
+                    </tr>
+                    <tr>
+                      <td>Obras profesionales</td>
+                      <td>15</td>
+                      <td>4,3</td>
+                    </tr>
+                    <tr>
+                      <td>Obras literarias</td>
+                      <td>10</td>
+                      <td>2,8</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <footer class="inec-foot">
+                <p><em>Nota:</em> La suma de porcentajes puede diferir ligeramente de 100,0&nbsp;% debido al redondeo técnico a un decimal.</p>
+                <p>1/ Incluye unidades didácticas elaboradas mediante el Programa de Material Didáctico Escrito (PROMADE).</p>
+                <p><em>Fuente:</em> Elaboración propia con datos de la Comisión de Carrera Profesional (CCP-UNED). (2026). Informe Final de Labores 2026. San José: UNED.</p>
+              </footer>
+            </article>
+          </div>
+
+          <div class="panel-footer-nav">
+            <button type="button" class="btn-step" data-goto="resumen">← Resumen ejecutivo</button>
+            <button type="button" class="btn-step btn-step--primary" data-goto="ascensos">Ascensos y trámites →</button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VISTA 3: ASCENSOS (P3–P5), NOTA NORMATIVA P2 Y RECONOCIMIENTOS
+             ================================================================ -->
+        <section class="tab-panel" id="panel-ascensos" role="tabpanel" aria-labelledby="h-ascensos" hidden>
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Carrera Profesional · Competencia reglamentaria CCP</span>
+              <h2 class="section-title" id="h-ascensos">Ascensos resueltos por la CCP (P3–P5), trámites y distinciones</h2>
+              <p class="section-desc">
+                En 2026 la Comisión aprobó 277 ascensos en las categorías sujetas a valoración de puntaje (Profesional 3 a Profesional 5), dos cambios de régimen y tres trámites de condición de Catedrático, junto con 542 estudios y fichas técnicas.
+              </p>
+            </div>
+            <div class="view-switcher" data-scope="panel-ascensos" role="group" aria-label="Modo de visualización de ascensos">
+              <button type="button" class="switch-btn active" data-view="charts" aria-pressed="true">Gráficos</button>
+              <button type="button" class="switch-btn" data-view="tables" aria-pressed="false">Cuadros INEC</button>
+              <button type="button" class="switch-btn" data-view="both" aria-pressed="false">Ambos</button>
+            </div>
+          </div>
+
+          <!-- Aclaración normativa explícita sobre Profesional 2 (P2) -->
+          <div class="normative-callout" role="note" aria-label="Aclaración reglamentaria sobre Profesional 2">
+            <span class="normative-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </span>
+            <div>
+              <h3>Aclaración normativa: la categoría Profesional 2 (P2) no es revisada por la CCP</h3>
+              <p>
+                La clasificación en categoría <strong>Profesional 2 (P2)</strong> es verificada y tramitada de oficio por la <strong>Oficina de Gestión del Talento Humano (OGTH)</strong> mediante la comprobación de requisitos académicos —específicamente el grado de <strong>Licenciatura o su equivalente</strong> (o bachillerato con maestría equiparada a especialidad)— conforme al <strong>artículo 90, inciso b) del Estatuto de Personal</strong> y los <strong>artículos 4, inciso a) y 12 del Reglamento de Carrera Universitaria</strong>. La CCP revisa y resuelve los ascensos a partir de <strong>Profesional 3</strong> (que ya requieren puntaje de Carrera Profesional: ≥15 puntos en P3, ≥30 puntos en P4 y requisitos superiores en P5).
+              </p>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <article class="stat-card">
+              <div class="inec-header">
+                <p class="inec-num">Gráfico 3 / Cuadro 3</p>
+                <h3 class="inec-title">UNED, Costa Rica: Personas funcionarias ascendidas por la CCP por distribución absoluta y relativa según categoría profesional, 2026</h3>
+                <p class="inec-prelim">(Cifras absolutas y porcentajes; categorías P3 a P5)</p>
+              </div>
+              <div data-panel="chart">
+                <div class="chart-stage" id="chart-ascensos"></div>
+              </div>
+              <div class="inec-table-wrap" data-panel="table">
+                <table class="inec-table">
+                  <thead>
+                    <tr>
+                      <th>Categoría profesional 1/</th>
+                      <th>Absoluto</th>
+                      <th>Porcentaje</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-total">
+                      <td>Total ascensos CCP (P3–P5)</td>
+                      <td>277</td>
+                      <td>100,0</td>
+                    </tr>
+                    <tr>
+                      <td>Profesional 3 (P3)</td>
+                      <td>109</td>
+                      <td>39,4</td>
+                    </tr>
+                    <tr>
+                      <td>Profesional 4 (P4)</td>
+                      <td>156</td>
+                      <td>56,3</td>
+                    </tr>
+                    <tr>
+                      <td>Profesional 5 (P5)</td>
+                      <td>12</td>
+                      <td>4,3</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <footer class="inec-foot">
+                <p><em>Nota:</em> Adicionalmente, 2 personas funcionarias realizaron cambio de régimen y 3 alcanzaron la condición de Catedráticas.</p>
+                <p>1/ Excluye Profesional 2 (P2), cuya clasificación inicial por grado de Licenciatura o equivalente corresponde a la Oficina de Gestión del Talento Humano (art. 90 inc. b Estatuto de Personal; arts. 4 inc. a y 12 RCU).</p>
+                <p><em>Fuente:</em> Elaboración propia con datos de la Comisión de Carrera Profesional (CCP-UNED). (2026). Informe Final de Labores 2026. San José: UNED.</p>
+              </footer>
+            </article>
+
+            <article class="stat-card">
+              <div class="inec-header">
+                <p class="inec-num">Gráfico 4 / Cuadro 4</p>
+                <h3 class="inec-title">UNED, Costa Rica: Gestiones administrativas complementarias atendidas por la CCP según tipo de trámite, 2026</h3>
+                <p class="inec-prelim">(Cifras absolutas y porcentajes)</p>
+              </div>
+              <div data-panel="chart">
+                <div class="chart-stage" id="chart-tramites"></div>
+              </div>
+              <div class="inec-table-wrap" data-panel="table">
+                <table class="inec-table">
+                  <thead>
+                    <tr>
+                      <th>Tipo de gestión</th>
+                      <th>Absoluto</th>
+                      <th>Porcentaje</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-total">
+                      <td>Total</td>
+                      <td>542</td>
+                      <td>100,0</td>
+                    </tr>
+                    <tr>
+                      <td>Fichas confeccionadas</td>
+                      <td>326</td>
+                      <td>60,1</td>
+                    </tr>
+                    <tr>
+                      <td>Estudios de expedientes</td>
+                      <td>200</td>
+                      <td>36,9</td>
+                    </tr>
+                    <tr>
+                      <td>Estudios de unidades de paso</td>
+                      <td>14</td>
+                      <td>2,6</td>
+                    </tr>
+                    <tr>
+                      <td>Solicitudes del PROCI</td>
+                      <td>2</td>
+                      <td>0,4</td>
+                    </tr>
+                    <tr>
+                      <td>Solicitudes de PUNED</td>
+                      <td>-</td>
+                      <td>-</td>
+                    </tr>
+                    <tr>
+                      <td>Solicitudes del CPPI</td>
+                      <td>-</td>
+                      <td>-</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <footer class="inec-foot">
+                <p><em>Nota:</em> El guion (-) representa magnitud nula (cero solicitudes recibidas en 2026 para PUNED y CPPI).</p>
+                <p><em>Fuente:</em> Elaboración propia con datos de la Comisión de Carrera Profesional (CCP-UNED). (2026). Informe Final de Labores 2026. San José: UNED.</p>
+              </footer>
+            </article>
+          </div>
+
+          <div class="recognition-grid">
+            <article class="honor-card honor-card--featured">
+              <span class="honor-badge honor-badge--gold">Distinción académica 2026</span>
+              <h3 class="honor-title">Nuevas personas Catedráticas</h3>
+              <p class="honor-desc">
+                Tres profesionales alcanzaron la máxima condición de Catedrático en 2026, trámite dictaminado por la CCP para el Consejo Universitario y la OGTH.
+              </p>
+              <ol class="catedra-list">
+                <li class="catedra-item"><span class="catedra-num">1</span><span>Marcela Sanabria Hernández</span></li>
+                <li class="catedra-item"><span class="catedra-num">2</span><span>Fiorella González Solórzano</span></li>
+                <li class="catedra-item"><span class="catedra-num">3</span><span>Carolina Ávalos Dávila</span></li>
+              </ol>
+            </article>
+
+            <article class="honor-card">
+              <span class="honor-badge honor-badge--blue">Categoría Profesional 5 · 12 personas</span>
+              <h3 class="honor-title">Nuevas personas funcionarias en categoría Profesional 5</h3>
+              <p class="honor-desc">
+                Profesionales que cumplieron los requisitos de producción intelectual, formación y trayectoria previstos en el Estatuto de Personal y el RCU.
+              </p>
+              <div class="p5-grid" role="list" aria-label="Nómina de nuevos profesionales en categoría P5">
+                <div class="p5-chip" role="listitem">Fiorella González Solórzano</div>
+                <div class="p5-chip" role="listitem">Ana Gabriela Bejarano Salazar</div>
+                <div class="p5-chip" role="listitem">María Eugenia Bujanda Bujanda</div>
+                <div class="p5-chip" role="listitem">Evelyn Gutiérrez Soto</div>
+                <div class="p5-chip" role="listitem">Jorge Prado Calderón</div>
+                <div class="p5-chip" role="listitem">Carolina Ávalos Dávila</div>
+                <div class="p5-chip" role="listitem">Marcela Sanabria Hernández</div>
+                <div class="p5-chip" role="listitem">Gabriela Garita González</div>
+                <div class="p5-chip" role="listitem">Hazel Alfaro Arias</div>
+                <div class="p5-chip" role="listitem">Jonathan Mejías Elizondo</div>
+                <div class="p5-chip" role="listitem">Federico Li Bonilla</div>
+                <div class="p5-chip" role="listitem">Roberto Cascante Vindas</div>
+              </div>
+            </article>
+          </div>
+
+          <div class="panel-footer-nav">
+            <button type="button" class="btn-step" data-goto="indicadores">← Recepción y producción</button>
+            <button type="button" class="btn-step btn-step--primary" data-goto="acuerdos">Explorar los 28 acuerdos →</button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VISTA 4: EXPLORADOR DE LOS 28 ACUERDOS ESTRATÉGICOS
+             ================================================================ -->
+        <section class="tab-panel" id="panel-acuerdos" role="tabpanel" aria-labelledby="h-acuerdos" hidden>
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Repositorio normativo · Anexo 4</span>
+              <h2 class="section-title" id="h-acuerdos">Explorador de los 28 acuerdos estratégicos de 2026</h2>
+              <p class="section-desc">
+                Filtre por eje temático o busque por número de oficio y palabra clave para abrir directamente el documento oficial en SharePoint UNED.
+              </p>
+            </div>
+          </div>
+
+          <div class="filter-toolbar">
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="agreement-search" placeholder="Buscar acuerdo (ej. CCP.392, idiomas, separatas, depredadoras...)" aria-label="Buscar entre los 28 acuerdos destacados">
+            </div>
+            <div class="filter-pills" id="agreement-pills" role="group" aria-label="Filtrar acuerdos por categoría"></div>
+          </div>
+
+          <p class="results-meta" id="agreement-results-meta" aria-live="polite"></p>
+          <div class="agreements-grid" id="agreements-grid"></div>
+
+          <div class="panel-footer-nav">
+            <button type="button" class="btn-step" data-goto="ascensos">← Ascensos y trámites</button>
+            <button type="button" class="btn-step btn-step--primary" data-goto="divulgacion">Divulgación y comunidad →</button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VISTA 5: DIVULGACIÓN, INFOGRAFÍAS, FAQ Y EVALUADORES
+             ================================================================ -->
+        <section class="tab-panel" id="panel-divulgacion" role="tabpanel" aria-labelledby="h-divulgacion" hidden>
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Comunicación con la comunidad · Anexos 2 y 3</span>
+              <h2 class="section-title" id="h-divulgacion">Galería de infografías, preguntas frecuentes y evaluadores</h2>
+              <p class="section-desc">
+                En 2026 se aprobaron 11 infografías, se enviaron 14 correos masivos con cápsulas informativas y se efectuó el conversatorio con la ECEN (29 de julio) y la charla del 30 de setiembre. Haga clic en cualquier pieza para abrirla en pantalla completa.
+              </p>
+            </div>
+          </div>
+
+          <div class="filter-pills" id="gallery-pills" role="group" aria-label="Filtrar infografías por tema" style="margin-bottom: 14px;"></div>
+          <div class="gallery-grid" id="gallery-grid"></div>
+
+          <div class="community-grid">
+            <div>
+              <span class="section-kicker">Orientación continua</span>
+              <h3 class="section-title" style="font-size: 1.32rem; margin-bottom: 12px;">Preguntas frecuentes de la comunidad</h3>
+              <div class="faq-list">
+                <details class="faq-item" open>
+                  <summary>¿Cuándo se reciben solicitudes de valoración de obras y de idiomas?</summary>
+                  <div class="faq-answer">
+                    Las obras y publicaciones académicas se reciben en dos períodos anuales programados (en 2026: febrero y octubre–noviembre). A partir del acuerdo <strong>CCP.459.2026</strong>, las solicitudes de reconocimiento de idiomas —junto con estudios de expedientes, ascensos y premios— se reciben durante todo el año.
+                  </div>
+                </details>
+                <details class="faq-item">
+                  <summary>¿Quién gestiona la categoría Profesional 2 (P2)?</summary>
+                  <div class="faq-answer">
+                    La clasificación inicial a <strong>Profesional 2 (P2)</strong> por cumplimiento del grado de <strong>Licenciatura o su equivalente</strong> es verificada y tramitada de oficio por la <strong>Oficina de Gestión del Talento Humano (OGTH)</strong>, no por la CCP (art. 90 inc. b del Estatuto de Personal; arts. 4 inc. a y 12 del RCU).
+                  </div>
+                </details>
+                <details class="faq-item">
+                  <summary>¿Qué ocurre con el derecho de autoría y las declaraciones juradas?</summary>
+                  <div class="faq-answer">
+                    Conforme a la Ley de Derechos de Autor y al artículo 18 del RCU, la autoría es irrenunciable: no se admiten cartas de renuncia a la autoría. Si existe distribución desigual del porcentaje de participación, debe constar en declaración jurada firmada por todas las personas coautoras; de lo contrario, el puntaje se distribuye en partes iguales.
+                  </div>
+                </details>
+                <details class="faq-item">
+                  <summary>¿Cómo trata la CCP las revistas de alto impacto y las revistas depredadoras?</summary>
+                  <div class="faq-answer">
+                    Mediante <strong>CCP.392.2026</strong>, <strong>CCP.513.2026</strong> y <strong>CCP.1110.2026</strong> se agilizó el reconocimiento de revistas de muy alto impacto (WoS/Scopus Q1–Q2 y 10 principales casas editoras) y se unificó el listado de indexadoras, mientras <strong>CCP.561.2026</strong> establece salvaguardas frente a revistas depredadoras.
+                  </div>
+                </details>
+                <details class="faq-item">
+                  <summary>¿Pueden solicitar evaluación las personas bajo Salario Global Transitorio?</summary>
+                  <div class="faq-answer">
+                    Según el criterio vigente comunicado por la CCP (acuerdo <strong>CCP.580.2026</strong>), las personas funcionarias bajo el régimen de Salario Global Transitorio no están incluidas en el Régimen de Carrera Universitaria, por lo que la Comisión no está habilitada legalmente para tramitar ascensos bajo ese esquema.
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <aside class="evaluator-card" aria-labelledby="h-evaluadores">
+              <img class="evaluator-wave" src="./assets/brand/onda-blanca.png" alt="" aria-hidden="true">
+              <div>
+                <span class="honor-badge honor-badge--gold">Convocatoria permanente</span>
+                <h3 id="h-evaluadores">Participe como persona evaluadora de pares</h3>
+                <p>
+                  Toda persona funcionaria con código profesional puede inscribirse durante todo el año en la base de evaluadores de la CCP (no se rechaza ninguna solicitud).
+                </p>
+                <p>
+                  Quienes colaboran como pares evaluadores reciben reconocimiento de <strong>unidades para pasos</strong> de conformidad con el artículo 36 del Reglamento de Carrera Universitaria.
+                </p>
+              </div>
+              <div class="cta-group">
+                <a class="btn-cta-yellow" href="mailto:ccp@uned.ac.cr?subject=Inscripci%C3%B3n%20en%20Base%20de%20Evaluadores%20CCP">
+                  Solicitar enlace de inscripción
+                </a>
+                <a class="btn-cta-outline" href="https://www.uned.ac.cr/conuniversitario/comisiones/carrera-profesional" target="_blank" rel="noopener noreferrer">
+                  Sitio web CCP-UNED
+                </a>
+              </div>
+            </aside>
+          </div>
+
+          <div class="panel-footer-nav">
+            <button type="button" class="btn-step" data-goto="acuerdos">← Acuerdos estratégicos</button>
+            <button type="button" class="btn-step btn-step--primary" data-goto="comision">Comisión y retos →</button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VISTA 6: INTEGRACIÓN DE LA COMISIÓN, RETOS Y AUTORÍA
+             ================================================================ -->
+        <section class="tab-panel" id="panel-comision" role="tabpanel" aria-labelledby="h-comision" hidden>
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Gobernanza colegiada · Reglamento de Carrera Universitaria</span>
+              <h2 class="section-title" id="h-comision">Integración de la CCP 2026, mandato y retos institucionales</h2>
+              <p class="section-desc">
+                Órgano colegiado integrado por ocho personas representantes (Consejo Universitario, asociación UNEDPRO y gremio sindical SIUNED), respaldado por asistencia administrativa permanente.
+              </p>
+            </div>
+          </div>
+
+          <div class="members-grid">
+            <article class="member-card member-card--coord">
+              <span class="member-role">Coordinador CCP</span>
+              <span class="member-name">Mag. Alexander Cortés Campos</span>
+              <span class="member-note">Reelecto mediante acuerdo CCP.607.2026 (hasta 31 jul 2027)</span>
+            </article>
+            <article class="member-card">
+              <span class="member-role">Titular · Consejo Universitario</span>
+              <span class="member-name">Anthony García Marín</span>
+              <span class="member-note">Integrante titular CU · Creador de este tablero</span>
+            </article>
+            <article class="member-card">
+              <span class="member-role">Titular · Consejo Universitario</span>
+              <span class="member-name">Dra. Ariana Acón Matamoros</span>
+              <span class="member-note">Incorporada a la CCP en 2026</span>
+            </article>
+            <article class="member-card">
+              <span class="member-role">Titular · Consejo Universitario</span>
+              <span class="member-name">Dr. Federico Li Bonilla</span>
+              <span class="member-note">Incorporado a la CCP en 2026</span>
+            </article>
+            <article class="member-card">
+              <span class="member-role">Titular · Consejo Universitario</span>
+              <span class="member-name">Mag. Olmedo Bula Villalobos</span>
+              <span class="member-note">Integrante titular CU</span>
+            </article>
+            <article class="member-card">
+              <span class="member-role">Suplente · Consejo Universitario</span>
+              <span class="member-name">Dr. Bryan Vargas Vargas</span>
+              <span class="member-note">Integrante suplente CU</span>
+            </article>
+            <article class="member-card">
+              <span class="member-role">Titular · SIUNED</span>
+              <span class="member-name">Mag. Olman Bolaños Ortiz</span>
+              <span class="member-note">Representación gremial titular</span>
+            </article>
+            <article class="member-card">
+              <span class="member-role">Suplente · SIUNED</span>
+              <span class="member-name">Mag. José Pablo Castillo Valverde</span>
+              <span class="member-note">Representación gremial suplente</span>
+            </article>
+            <article class="member-card">
+              <span class="member-role">Apoyo Administrativo</span>
+              <span class="member-name">Bach. Viviana Argüello Soto</span>
+              <span class="member-note">Asistente Administrativa CCP</span>
+            </article>
+          </div>
+
+          <p style="font-size: 0.84rem; color: var(--ink-muted); margin: 0 0 18px;">
+            <strong>Reconocimiento por su aporte en 2026:</strong> Mag. Elizarda Vargas Morúa (Titular CU) y Mag. Marcela Sanabria Hernández (Titular UNE-UNED), quienes concluyeron su período tras liderar planes de contingencia clave; así como la Sra. Margott Piedra por su apoyo voluntario en formularios de arreglos musicales, fotografía, diseño gráfico y compiladores.
+          </p>
+
+          <div class="governance-split">
+            <article class="gov-box">
+              <h3>Funciones sustantivas (Art. 4 RCU)</h3>
+              <ul class="functions-list">
+                <li>Conocer y resolver solicitudes de incorporación (salvo la primera calificación de oficio) y ascenso en los regímenes de Carrera Profesional y Administrativa.</li>
+                <li>Conocer recursos de revocatoria contra sus acuerdos y elevar al Consejo de Rectoría los recursos de apelación.</li>
+                <li>Revisar la normativa de su competencia y proponer reformas al Consejo Universitario.</li>
+                <li>Velar por la actualización de registros y archivos del personal profesional y administrativo.</li>
+                <li>Comunicar incorporaciones y ascensos para trámites presupuestarios y conformar subcomisiones técnicas.</li>
+              </ul>
+            </article>
+
+            <article class="gov-box gov-box--urgent">
+              <h3>Conclusiones y prioridad institucional 2027</h3>
+              <p>
+                Ante el entorno derivado de la <strong>Ley Marco de Empleo Público</strong> y la <strong>Ley de Fortalecimiento de las Finanzas Públicas</strong>, el ascenso por carrera universitaria se consolida como la principal vía de mejora salarial y reconocimiento al mérito académico e intelectual en la UNED.
+              </p>
+              <p style="margin-bottom: 0;">
+                La Comisión reitera respetuosamente a las autoridades la materialización del acuerdo <strong>CR-2024-1885</strong> (y oficio CCP-1163-2023) para incorporar un nuevo recurso asistencial que permita ampliar y agilizar el servicio a toda la comunidad universitaria.
+              </p>
+            </article>
+          </div>
+
+          <!-- Crédito de autoría y contacto oficial -->
+          <div class="author-banner">
+            <div class="author-banner-info">
+              <span class="creator-kicker">Diseño, desarrollo y analítica estadística del tablero</span>
+              <h3>Anthony García Marín</h3>
+              <p>Integrante Titular del Consejo Universitario en la CCP · Sociólogo, Investigador y Experto en Ciencia de Datos (UNED) · Contacto CCP: ccp@uned.ac.cr · Tel. 2234-3236 ext. 3909</p>
+            </div>
+            <div class="author-banner-links">
+              <a class="btn-cta-yellow" href="https://www.linkedin.com/in/tonygarciamarin/" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                <span>Ver perfil en LinkedIn</span>
+              </a>
+              <a class="btn-cta-outline" href="https://www.uned.ac.cr/conuniversitario/comisiones/carrera-profesional" target="_blank" rel="noopener noreferrer">
+                Portal CCP-UNED
+              </a>
+            </div>
+          </div>
+
+          <div class="panel-footer-nav">
+            <button type="button" class="btn-step" data-goto="divulgacion">← Divulgación y comunidad</button>
+            <button type="button" class="btn-step btn-step--primary" data-goto="resumen">Volver al resumen ejecutivo</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Tooltip accesible para gráficos SVG -->
+  <div id="chart-tooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
+
+  <!-- Lightbox nativo <dialog> para infografías -->
+  <dialog id="lightbox-dialog" class="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-header">
+      <h3 class="lightbox-title" id="lightbox-title">Infografía CCP</h3>
+      <div class="lightbox-controls">
+        <button type="button" class="lightbox-btn" id="lightbox-prev" aria-label="Infografía anterior">← Anterior</button>
+        <button type="button" class="lightbox-btn" id="lightbox-next" aria-label="Infografía siguiente">Siguiente →</button>
+        <a class="lightbox-btn" id="lightbox-download" href="#" download>Descargar</a>
+        <button type="button" class="lightbox-btn" id="lightbox-close" aria-label="Cerrar visor">Cerrar ✕</button>
+      </div>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+    <div class="lightbox-footer">
+      <span id="lightbox-counter"></span>
+      <span>Use las teclas ← y → para navegar o Esc para cerrar.</span>
+    </div>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
